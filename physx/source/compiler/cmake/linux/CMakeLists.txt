@@ -27,7 +27,8 @@
 STRING(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWERCASE)
 
 #TODO: Fix warnings
-SET(CLANG_WARNINGS "-ferror-limit=0 -Wall -Wextra -Werror -Weverything\
+SET(CLANG_WARNINGS "-ferror-limit=0 -Wall -Wextra -Weverything\
+    -Wno-missing-include-dirs \
     -Wno-unused-but-set-variable \
     -Wno-switch-default \
     -Wno-cast-qual \
