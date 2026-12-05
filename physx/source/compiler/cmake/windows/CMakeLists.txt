@@ -221,6 +221,15 @@ ELSE()
 	SET_PROPERTY(TARGET PhysXTask PROPERTY FOLDER "PhysX SDK")
 	SET_PROPERTY(TARGET PhysXFoundation PROPERTY FOLDER "PhysX SDK")
 
+	# nebula: in static builds the low level projects are OBJECT libraries whose .obj files get
+	# merged into PhysX_static. With /Zi their debug info lives in per-project compile PDBs
+	# (LowLevel_64.pdb etc.) that are never installed, so every consumer gets LNK4099.
+	# /Z7 embeds the debug info in the .obj files so it travels with them into PhysX_static.
+	IF(PX_GENERATE_STATIC_LIBRARIES)
+		FOREACH(PX_OBJECT_LIB LowLevel LowLevelAABB LowLevelDynamics PhysXTask SceneQuery SimulationController)
+			TARGET_COMPILE_OPTIONS(${PX_OBJECT_LIB} PRIVATE /Z7)
+		ENDFOREACH()
+	ENDIF()
 
 	IF(PX_GENERATE_STATIC_LIBRARIES)
 		SET(PHYSXDISTRO_LIBS PhysXFoundation PhysX PhysXCharacterKinematic PhysXPvdSDK PhysXCommon PhysXCooking PhysXExtensions PhysXVehicle2)
